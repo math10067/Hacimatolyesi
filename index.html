@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birim Küplerle Dikdörtgenler Prizması ve Hacim Atölyesi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🧊</div>
+      <div>
+        <div class="brand-title">Birim Küp &amp; Prizma Hacim Atölyesi</div>
+        <div class="brand-sub">1×1×1'den 15×15×15'e kadar (12×12×12 dahil) birim küplerle doldurma ve sayma aracı</div>
+      </div>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="Çalışma Modu">
+      <button type="button" class="mode-tab active" id="tabExplore" role="tab" aria-selected="true">
+        🧊 Keşfet &amp; Anlat
+      </button>
+      <button type="button" class="mode-tab" id="tabQuiz" role="tab" aria-selected="false">
+        🎯 Sınıf Etkinliği (Soru)
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="pill-btn" id="btnHideFormula" title="Sınıfa soru sorarken toplam hacmi gizler">
+        👁️ Hacmi Gizle (Tahmin Modu)
+      </button>
+      <button type="button" class="pill-btn" id="btnSoundToggle" title="Sayma ses efektini aç/kapat">
+        🔊 Ses: Açık
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="workspace">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+
+      <!-- EXPLORE PANEL -->
+      <div id="panelExplore" class="sidebar-stack" style="display:flex; flex-direction:column; gap:9px;">
+
+        <!-- Card 1: Dimensions -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">📐 Prizma Ölçüleri Oluştur</h2>
+            <span class="badge-soft">1 – 15 Birim</span>
+          </div>
+
+          <!-- Dimension A (Length) -->
+          <div class="dim-row">
+            <div class="dim-top">
+              <span class="dim-label" style="color:var(--col-a);">
+                <span class="dot" style="background:var(--col-a);"></span>
+                Uzunluk / Boy (a)
+              </span>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-dim="a" data-delta="-1" aria-label="Uzunluğu azalt">−</button>
+                <input type="number" id="inputA" class="dim-num-input" min="1" max="15" value="4" aria-label="Uzunluk a" />
+                <button type="button" class="step-btn" data-dim="a" data-delta="1" aria-label="Uzunluğu artır">+</button>
+              </div>
+            </div>
+            <input type="range" id="sliderA" class="dim-slider slider-a" min="1" max="15" value="4" />
+          </div>
+
+          <!-- Dimension B (Width) -->
+          <div class="dim-row">
+            <div class="dim-top">
+              <span class="dim-label" style="color:var(--col-b);">
+                <span class="dot" style="background:var(--col-b);"></span>
+                Genişlik / En (b)
+              </span>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-dim="b" data-delta="-1" aria-label="Genişliği azalt">−</button>
+                <input type="number" id="inputB" class="dim-num-input" min="1" max="15" value="3" aria-label="Genişlik b" />
+                <button type="button" class="step-btn" data-dim="b" data-delta="1" aria-label="Genişliği artır">+</button>
+              </div>
+            </div>
+            <input type="range" id="sliderB" class="dim-slider slider-b" min="1" max="15" value="3" />
+          </div>
+
+          <!-- Dimension H (Height) -->
+          <div class="dim-row">
+            <div class="dim-top">
+              <span class="dim-label" style="color:var(--col-h);">
+                <span class="dot" style="background:var(--col-h);"></span>
+                Yükseklik (h)
+              </span>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-dim="h" data-delta="-1" aria-label="Yüksekliği azalt">−</button>
+                <input type="number" id="inputH" class="dim-num-input" min="1" max="15" value="3" aria-label="Yükseklik h" />
+                <button type="button" class="step-btn" data-dim="h" data-delta="1" aria-label="Yüksekliği artır">+</button>
+              </div>
+            </div>
+            <input type="range" id="sliderH" class="dim-slider slider-h" min="1" max="15" value="3" />
+          </div>
+
+          <div class="preset-label">Hazır Örnek Prizmalar:</div>
+          <div class="preset-grid">
+            <button type="button" class="preset-chip" data-preset="3,2,2">3×2×2</button>
+            <button type="button" class="preset-chip" data-preset="4,3,3">4×3×3</button>
+            <button type="button" class="preset-chip" data-preset="5,4,3">5×4×3</button>
+            <button type="button" class="preset-chip" data-preset="6,6,6">6×6×6</button>
+            <button type="button" class="preset-chip" data-preset="10,10,10">10×10×10</button>
+            <button type="button" class="preset-chip highlight-12" data-preset="12,12,12">12×12×12</button>
+            <button type="button" class="preset-chip" data-preset="15,12,10">15×12×10</button>
+            <button type="button" class="preset-chip" data-preset="15,15,15">15×15×15</button>
+          </div>
+        </section>
+
+        <!-- Card 2: Fill & Count -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">🔢 Birim Küplerle Doldur &amp; Say</h2>
+          </div>
+
+          <div class="play-row">
+            <button type="button" class="btn-primary" id="btnPlayFill">
+              ▶ Sayarak Doldur
+            </button>
+            <select id="selectSpeed" class="speed-select" aria-label="Doldurma Hızı">
+              <option value="single">Tek Tek (Yavaş)</option>
+              <option value="medium">Normal Hız</option>
+              <option value="smart" selected>Akıllı Hızlı</option>
+              <option value="layer">Katman Katman</option>
+            </select>
+          </div>
+
+          <div class="fill-grid">
+            <button type="button" class="btn-step" id="btnAddOne">➕ +1 Birim Küp</button>
+            <button type="button" class="btn-step" id="btnRemOne">➖ −1 Birim Küp</button>
+
+            <button type="button" class="btn-step" id="btnAddRow">📏 +1 Sıra (<span id="lblRowCount">4</span> küp)</button>
+            <button type="button" class="btn-step btn-layer" id="btnAddLayer">🥞 +1 Katman (<span id="lblLayerCount">12</span> küp)</button>
+
+            <button type="button" class="btn-step" id="btnRemLayer">⬇️ −1 Katman Çıkar</button>
+            <button type="button" class="btn-step" id="btnEdgeGuide" title="Boy, en ve yüksekliği gösteren birim küp kılavuzu dizer">📐 Kenar Kılavuzu Diz</button>
+
+            <button type="button" class="btn-step btn-layer" id="btnFillAll">✅ Tamamını Doldur</button>
+            <button type="button" class="btn-step btn-danger" id="btnClearAll">🗑️ Prizmayı Boşalt</button>
+          </div>
+        </section>
+
+        <!-- Card 3: Layer & Color Inspection -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎨 Görünüm &amp; Katman İnceleme</h2>
+          </div>
+
+          <div class="seg-control" role="group" aria-label="Renklendirme Modu">
+            <button type="button" class="seg-btn active" data-colormode="layer">Katman Rengi</button>
+            <button type="button" class="seg-btn" data-colormode="single">Tek Renk</button>
+            <button type="button" class="seg-btn" data-colormode="axes">Kenar (a·b·h)</button>
+          </div>
+
+          <div class="sub-slider-row">
+            <div class="sub-slider-head">
+              <span>Katmanları Ayır (İçini Gör)</span>
+              <span id="lblGapVal">%0</span>
+            </div>
+            <input type="range" id="sliderGap" class="dim-slider slider-v" min="0" max="100" value="0" />
+          </div>
+
+          <div class="sub-slider-row">
+            <div class="sub-slider-head">
+              <span>Katman Kesiti (Gösterilen Katman)</span>
+              <span id="lblSliceVal">Tümü (3 / 3)</span>
+            </div>
+            <input type="range" id="sliderSlice" class="dim-slider slider-h" min="1" max="3" value="3" />
+          </div>
+        </section>
+
+      </div>
+
+      <!-- QUIZ PANEL -->
+      <div id="panelQuiz" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎯 Sınıf Etkinliği &amp; Alıştırma</h2>
+            <span class="badge-soft" id="quizLevelBadge">Orta Düzey</span>
+          </div>
+
+          <div class="preset-label">Zorluk Seviyesi:</div>
+          <div class="seg-control" style="margin-bottom:12px;">
+            <button type="button" class="seg-btn" data-quizdiff="easy">Temel (2–5)</button>
+            <button type="button" class="seg-btn active" data-quizdiff="medium">Orta (4–9)</button>
+            <button type="button" class="seg-btn" data-quizdiff="hard">İleri (8–14)</button>
+          </div>
+
+          <div class="quiz-prompt-box">
+            <div class="quiz-q-tag" id="quizTypeLabel">SORU 1 • KENAR KÜPLERİNDEN HACİM</div>
+            <div class="quiz-q-text" id="quizQuestionText">
+              Yandaki prizmanın içine kenarlar boyunca birim küpler yerleştirilmiştir. Bu prizma tamamen dolduğunda toplam kaç birim küp alır?
+            </div>
+          </div>
+
+          <div class="quiz-input-row">
+            <input type="number" id="quizAnswerInput" class="quiz-input" placeholder="Cevabınız (br³)" min="0" />
+            <button type="button" class="btn-primary" id="btnCheckAnswer">Kontrol Et</button>
+          </div>
+
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+
+          <div class="fill-grid">
+            <button type="button" class="btn-step" id="btnQuizHint">💡 İpucu Göster</button>
+            <button type="button" class="btn-step btn-layer" id="btnQuizProve">▶ Doldurarak Kanıtla</button>
+            <button type="button" class="btn-step btn-full-width" id="btnNextQuestion" style="background:var(--col-a-bg); color:var(--col-a); border-color:#93c5fd;">
+              🔄 Yeni Soru Oluştur
+            </button>
+          </div>
+
+          <div class="score-strip" style="margin-top:8px;">
+            <span>Doğru: <strong id="lblQuizCorrect" style="color:var(--col-b);">0</strong></span>
+            <span>Toplam Deneme: <strong id="lblQuizTotal">0</strong></span>
+            <span>Seri: <strong id="lblQuizStreak" style="color:var(--col-v);">0 🔥</strong></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title" style="margin-bottom:6px;">👩‍🏫 Öğretmen İpucu</div>
+          <p style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
+            Öğrenciler cevabı tahmin ettikten sonra <strong>“▶ Doldurarak Kanıtla”</strong> düğmesine basarak prizmanın birim küplerle tek tek veya katman katman doluşunu saydırabilirsiniz.
+          </p>
+        </section>
+      </div>
+
+    </aside>
+
+    <!-- Right Stage Column -->
+    <section class="stage-col">
+
+      <!-- Live Counting & Formula Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight-count">
+          <div>
+            <div class="kpi-label" style="color:var(--col-a);">İçindeki Birim Küp Sayısı</div>
+            <div class="kpi-value" id="kpiPlacedCount">12</div>
+          </div>
+          <div class="kpi-sub" id="kpiPlacedDetail">1 tam katman + 0 tek küp</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label" style="color:var(--col-b);">1 Katmandaki Küp (Taban)</div>
+            <div class="kpi-value" id="kpiBaseArea">12 <span style="font-size:14px; font-weight:600; color:var(--text-soft);">küp</span></div>
+          </div>
+          <div class="kpi-sub" id="kpiBaseFormula">a × b = 4 × 3 birim kare</div>
+        </div>
+
+        <div class="kpi-card highlight-vol">
+          <div>
+            <div class="kpi-label" style="color:var(--col-v);">Prizmanın Toplam Hacmi</div>
+            <div class="kpi-value" id="kpiTotalVolume">36 <span style="font-size:15px; font-weight:700;">br³</span></div>
+          </div>
+          <div class="kpi-sub" id="kpiVolFormula">V = 4 × 3 × 3 = 36 birim küp</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label" style="color:var(--col-h);">Doluluk &amp; Kalan Boşluk</div>
+            <div class="kpi-value" id="kpiRemaining">24 <span style="font-size:13.5px; font-weight:600; color:var(--text-soft);">küp boş</span></div>
+          </div>
+          <div>
+            <div class="progress-track">
+              <div class="progress-fill" id="kpiProgressBar" style="width:33.3%;"></div>
+            </div>
+            <div class="kpi-sub" id="kpiPercentText">%33,3 dolu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Canvas Card -->
+      <div class="canvas-card" id="canvasContainer">
+
+        <div class="canvas-toolbar-top">
+          <!-- Pointer Interaction Mode -->
+          <div class="floating-group" role="group" aria-label="Fare Etkileşim Modu">
+            <button type="button" class="tool-btn active" id="modeOrbit" data-pointermode="orbit">
+              🔄 Döndür
+            </button>
+            <button type="button" class="tool-btn" id="modeAddCube" data-pointermode="add">
+              ➕ Tıkla Küp Ekle
+            </button>
+            <button type="button" class="tool-btn" id="modeEraseCube" data-pointermode="erase">
+              ➖ Tıkla Küp Sil
+            </button>
+          </div>
+
+          <!-- Camera Presets & Zoom -->
+          <div class="floating-group" role="group" aria-label="Kamera Görünümü">
+            <button type="button" class="tool-btn" data-cam="iso">İzometrik</button>
+            <button type="button" class="tool-btn" data-cam="top">Üst (Taban)</button>
+            <button type="button" class="tool-btn" data-cam="front">Ön</button>
+            <button type="button" class="tool-btn" data-cam="side">Yan</button>
+            <button type="button" class="tool-btn" id="btnZoomIn" aria-label="Yakınlaştır">🔍+</button>
+            <button type="button" class="tool-btn" id="btnZoomOut" aria-label="Uzaklaştır">🔍−</button>
+            <button type="button" class="tool-btn" id="btnResetCam" title="Görünümü Sıfırla">↺</button>
+          </div>
+        </div>
+
+        <canvas id="prismCanvas"></canvas>
+
+        <div class="canvas-footer">
+          <div class="formula-banner" id="footerExplanation">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="hint-text" id="hoverStatusText">
+            Sürükleyerek 360° döndürün • Tekerlekle yakınlaştırın
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
